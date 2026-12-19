@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Teochew</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="bar"><button class="brand" onclick="go(0)"><img width="38" src="icon.png" alt="">Teochew</button><nav></nav><button id="info" aria-label="Pronunciation and help" onclick="help.showModal()"></button></div></header>
+<main></main><dialog id="postcards" aria-label="Postcards from Pip"></dialog><dialog id="plan"></dialog><div id="reward" role="status" hidden></div>
+<dialog id="help"><h2>Reading Peng’im</h2>
+<p>Say each syllable with the tone shown by its number. For example, in <b>le2 ho2</b>, both syllables have the dictionary tone 2.</p>
+<p>In connected speech, tones can change. This is called tone sandhi. These cards show dictionary tones. Sounds and spellings also vary by community.</p>
+<a href="https://learnteochew.com/pages/pronunciation.html">Explore pronunciation ↗</a>
+<h3>How to study</h3><p>Read a new phrase aloud. On review, try saying it before revealing the answer. Rate your recall to schedule the next review. Progress stays on this device.</p>
+<p>Course references include <a href="https://learnteochew.com/">Learn Teochew</a> and <a href="https://www.omniglot.com/language/phrases/teochew.htm">Omniglot</a>.</p>
+<button class="primary" onclick="help.close()">Got it</button></dialog>
+<script src="cards.js"></script><script src="decks.js"></script><script src="tracks.js"></script><script src="defaults.js"></script><script src="tones.js"></script><script src="fsrs.js"></script><script src="study.js"></script><script src="habits.js"></script><script src="postcards.js"></script><script src="app.js"></script></html>

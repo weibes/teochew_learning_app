@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 260">
+<defs>
+<linearGradient id="lake" x2="0" y2="1"><stop stop-color="#8acbc3"/><stop offset="1" stop-color="#d2ece1"/></linearGradient>
+<linearGradient id="fade"><stop stop-color="#dff2e9"/><stop offset=".48" stop-color="#dff2e9" stop-opacity="0"/></linearGradient>
+<g id="roof"><path fill="#22645b" d="M-15 1h30v12h-30z"/><path fill="#ffdda0" d="M-10 4h4v6h-4zm8 0h4v6h-4zm8 0h4v6h-4z"/><path fill="#124d49" d="M-31-5Q-22 0 0-13Q22 0 31-5Q28 2 17 3H-17Q-28 2-31-5"/></g>
+<path id="tree" d="M0 0q-17-2-9-14q0-9 9-16q10 9 8 16q12 11-8 14"/>
+</defs>
+<circle cx="331" cy="80" r="49" fill="#ffa16d"/>
+<path stroke="#fff9dd" stroke-width="5" stroke-linecap="round" d="M235 83h69m-32-9h17m68-14h58m-28-8h43"/>
+<path stroke="#25645d" fill="none" stroke-width="2" d="M202 57q7-2 12 5q2-9 11-10m12-12q6-1 9 4q3-6 9-7m-5 27q5 0 8 4q2-5 8-6"/>
+<path fill="#aad8c7" d="M0 153L120 98Q143 88 166 111L218 85Q237 77 260 96L328 128L447 83L540 45V187H0"/>
+<path fill="#78b8aa" d="M0 177L103 114Q133 95 174 132Q190 146 233 123T325 150L540 67V189H0"/>
+<path fill="#43938a" d="M0 180Q84 117 142 143T270 179L410 145L540 92V191H0"/>
+<path fill="url(#lake)" d="M0 179H540V260H0z"/>
+<path stroke="#fff5cd" stroke-width="2" stroke-linecap="round" d="M212 188h90m-44 8h70m-94 9h53m29 4h37m-60 12h40m-120 6h45m70 16h50m-205 3h54"/>
+<g transform="translate(431 135)"><path fill="#1c5854" d="M-19 23L-10-65L0-105L10-65L19 23"/><use href="#roof" transform="translate(0 -69) scale(.61)"/><use href="#roof" transform="translate(0 -55) scale(.7)"/><use href="#roof" transform="translate(0 -39) scale(.8)"/><use href="#roof" transform="translate(0 -21) scale(.9)"/><use href="#roof"/><use href="#roof" transform="translate(0 19) scale(1.15)"/></g>
+<g fill="#206c63"><use href="#tree" x="390" y="163"/><use href="#tree" x="474" y="157"/><use href="#tree" x="487" y="145"/><path d="M313 184Q357 179 382 158T452 157L540 106V201Z"/></g>
+<path fill="#114e4b" d="M540 128Q503 130 484 155T346 190L540 211ZM540 204Q499 190 464 214T385 260H540"/>
+<g transform="translate(279 221)"><path fill="#244d46" d="M-38-5Q0 0 39-6L26 5H-26Z M0 0V-65H2V0"/><path fill="#e66b41" d="M-2-60Q-27-45-26-12L-2-9ZM5-46Q21-35 25-13L5-10Z"/><path stroke="#ffba75" d="M-20-39L-2-42M-24-27H-2M5-30L19-28"/></g>
+<path fill="url(#fade)" d="M0 0H540V260H0Z"/>
+</svg>

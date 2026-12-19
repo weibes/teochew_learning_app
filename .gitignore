@@ -1,0 +1,16 @@
+*.jks
+*.idsig
+*.apk
+anki_apps/
+web/audio/
+web/decks.js
+web/listen*.mp3
+web/commute.mp3
+Teochew-commute.mp3
+web/tracks.js
+*.apkg
+*.anki2*
+*.rar
+*.keystore
+.env*
+__pycache__/
