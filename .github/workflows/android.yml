@@ -1,0 +1,45 @@
+name: Build Android APK
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Android tools
+        run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0"'
+      - name: Check reminders and public content
+        run: |
+          javac -d "$RUNNER_TEMP" ReminderTime.java tests/ReminderTimeTest.java
+          java -cp "$RUNNER_TEMP" local.teochew.study.ReminderTimeTest
+          node tests/public.cjs
+          node scripts/export.cjs
+          git diff --exit-code -- exports/
+      - name: Build and verify preview
+        run: |
+          PUBLIC_BUILD=1 bash build.sh
+          python3 tests/check_apk.py Teochew-preview.apk
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Teochew-preview
+          path: |
+            Teochew-preview.apk
+            exports/*.tsv
+            LICENSE
+            NOTICE.md
+          if-no-files-found: error
+          retention-days: 30

@@ -1,4 +1,4 @@
-const library=cards.concat(imported)
+const library=cards.concat(imported,publicWords,publicPhrases)
 const player=new Audio()
 function playClip(button,file){
  player.pause()
@@ -108,7 +108,7 @@ function show(open=false){
  }
  main.innerHTML=`<div class="between"><button onclick="go(${page})">‹ Back</button><b>${mode} · ${pos+1} / ${queue.length}</b>${bookmark(c)}</div>
  <progress value="${pos+1}" max="${queue.length}"></progress>
- <section class="panel"><small>${c.kind||lessons[c.lesson][0]}</small><div class="big">${c.en}</div>
+ <section class="panel"><small>${c.topic||c.kind||lessons[c.lesson][0]}</small><div class="big">${c.en}</div>
  ${revealed?`<div class="ping">${c.ping}</div><div class="han" lang="zh">${translation(c)}</div>${listen(c)}${sharedCue(c)}<p>${c.cue||'Say it aloud, then try it from memory.'}</p>
  <button onclick="help.showModal()">${icon('info')} Peng’im guide</button>
  ${mode==='Practice'?'<div><button class="primary" onclick="rate(2)">Next</button></div>':`<p>Again if forgotten · Hard if recalled with effort</p><div class="actions">${scheduleChoices(c).map((d,i)=>`<button onclick="rate(${i})">${['Again','Hard','Good','Easy'][i]}<small>${d.label}</small></button>`).join('')}</div>`}`:
@@ -126,7 +126,7 @@ function rate(i){
 }
 function dictionary(){
  main.innerHTML=`<h1>${page===2?'Dictionary':'Saved'}</h1><input type="search" aria-label="Search" placeholder="Search English, Peng’im or Chinese" oninput="results()">
- <div class="between" style="margin-top:12px"><select aria-label="Deck" onchange="results()"><option value="">All decks</option>${imported.length?'<option>Vocabulary</option><option>Phrases</option>':''}<option>Course</option></select><small>${imported.length?imported.length+' recordings':cards.length+' cards'}</small></div><div id="results"></div><p><a href="https://whattcsay.com/en">Open WhatTCSay online ↗</a></p>`
+ <div class="between" style="margin-top:12px"><select aria-label="Deck" onchange="results()"><option value="">All decks</option>${imported.length?'<option>Vocabulary</option><option>Phrases</option>':''}<option>Course</option><option>Words</option><option>Everyday phrases</option></select><small>${imported.length?imported.length+' recordings':library.length+' cards'}</small></div><div id="results"></div><p><a href="https://whattcsay.com/en">Open WhatTCSay online ↗</a></p>`
  results()
 }
 function results(){
@@ -134,7 +134,7 @@ function results(){
  const q=norm(document.querySelector('input').value)
  const kind=document.querySelector('select').value
  const group=library.filter(c=>(!kind||(c.kind||'Course')===kind)&&(page===2||saved.includes(c.id))&&[c.en,c.han,c.trad||"",c.ping,c.ping.replace(/\d/g,'')].some(s=>norm(s).includes(q)))
- const fresh=group.filter(c=>c.audio&&!reviews[c.id]).slice(0,5)
+ const fresh=group.filter(c=>(c.audio||c.topic)&&!reviews[c.id]).slice(0,5)
  window.studyAudio=()=>start(fresh,'Learn')
  document.querySelector('#results').innerHTML=group.length?`
  <div class="between"><small>${group.length} results</small>${fresh.length?`<button onclick="studyAudio()">Learn ${fresh.length}</button>`:''}<button onclick="practice()">Practice ${Math.min(group.length,5)} ${icon('arrow')}</button></div>

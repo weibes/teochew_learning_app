@@ -1,4 +1,4 @@
-// Use the contours from the learner's eight Anki tone cards.
+// Use the eight configured citation tones.
 const toneNames=['','Mid level','Falling','Dipping','Short low','High level','Rising','Low level','Short high']
 const numbers=Object.keys(tones)
 const pitch=n=>tones[n].split(' - ')[1].replace('.','')
@@ -40,7 +40,7 @@ function toneGuide(){
  <div class="between"><h2>Eight tones</h2><small>1 lowest · 5 highest</small></div>
  <p>Tap a row to hear a synthetic pitch example. Short lines end quickly.</p>
  <div class="list tones">${numbers.map(n=>`<button class="row" onclick="soundTone(${n})"><span class="tile">${n}</span><span>${toneNames[n]}<small>${pitch(n)}${pitch(n).length===1?' · clipped':''}</small></span><span class="push">${contour(n)}</span>▷</button>`).join('')}</div>
- <p>These are the dictionary tones from your Anki deck. In phrases, tones can change through tone sandhi.</p>`
+ <p>These are dictionary tones. In phrases, tones can change through tone sandhi.</p>`
 }
 
 function shuffle(list){

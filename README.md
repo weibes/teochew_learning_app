@@ -8,6 +8,22 @@ Copy Teochew.apk to Android 8+ with an up-to-date Android System WebView. Tap th
 
 Open web/index.html for a desktop preview. Browser and APK progress are separate. The web directory can also be served as static files.
 
+## Build on GitHub
+
+[Build Android APK](../../actions/workflows/android.yml) runs on pushes to main, pull requests and manual dispatch. Open a successful run and download **Teochew-preview** under Artifacts. It contains the APK, three TSV files and license notices. Retention is 30 days.
+
+Preview builds install separately as `local.teochew.study.preview`. Each job generates a temporary signing key. To install another preview you may need to uninstall the old preview, which clears its study history. Keep the personal app for long-term use. Its keystore stays local.
+
+For a local preview, install Android SDK Platform 34 and Build Tools 34.0.0 under ANDROID_HOME, use JDK 17 and run `PUBLIC_BUILD=1 bash build.sh`. Run `python3 tests/check_apk.py Teochew-preview.apk` to inspect the archive. The normal build includes any local imports.
+
+## Public practice decks
+
+In Dictionary select Words or Everyday phrases. The [vocabulary](exports/words.tsv), [phrase drills](exports/phrases.tsv) and [tones](exports/tones.tsv) also import into Anki as separate two-column UTF-8 files. Select Basic, tab separator, first field front and second field back. No original deck, publisher audio or Anki account is needed.
+
+These are replacement exercises, not a transcription, translation or reconstruction of the private collection. The authoring session had previously inspected the private decks, so no formal clean-room separation is claimed. The public source selects common words by topic and combines them into practice patterns, including clock times and weekdays. Single words may overlap other dictionaries. Readings and examples are provisional, use citation tones, and need fluent-speaker review.
+
+See [Learn Teochew’s pronunciation index](https://learnteochew.com/pages/teochew_wiktionary_index/teochew_wiktionary_index_b.html), [questions](https://learnteochew.com/pages/questions.html) and [time expressions](https://learnteochew.com/pages/numbers.html) for spelling and grammar references. Edit web/public-decks.js and run `node tests/public.cjs` and `node scripts/export.cjs` to regenerate the exports from public sources only.
+
 ## Content
 
 Edit web/cards.js. Keep five cards per lesson and unique, stable Chinese strings since they identify the cards in local storage. Review scheduling uses vendored ts-fsrs 5.4.2 (MIT, web/fsrs-license.txt), with default weights, 90% target retention, 1m and 10m learning steps and 10m relearning. Legacy due dates stay in place until rated. Old interval-only records lack the history to reconstruct memory state, so they start FSRS then. Practice outside lessons and reviews leaves scheduling unchanged.
